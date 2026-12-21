@@ -3328,7 +3328,7 @@ function edit32(){
  siblings.forEach(el=>el.inert=true)
  d.onclose=()=>{siblings.forEach(el=>el.inert=false);d.remove();side.querySelector('.custom32 button')?.focus({preventScroll:true})}
  d.onkeydown=e=>{e.stopPropagation();if(e.key==='Escape'){e.preventDefault();d.close()}}
- let lib=E('div','lib32'),review=E('div','review32');d.append(lib,review);lib.innerHTML='<h2>添加到我的副屏</h2>';let dict={"01": "./cfac65eaba70f714cfd9.jpeg", "02": "./6ef3cc38468ca6e2e6b0.jpeg", "03A": "./5e5d370f3cd92173fc9c.jpeg", "04": "./ba4ffb4782999a0f4c54.jpeg", "05": "./116ead0a9432347d20cc.jpeg", "06": "./3881625ddad452285514.jpeg", "07": "./41e3c565786e4556984b.jpeg", "09": "./b874ee8930cb065664bd.jpeg", "10": "./fba8ce5a5bf6c793ebb4.jpeg", "20": "./583bcf583da5e073343c.jpeg", "12": "./1be7e54cc2392ba17656.jpeg", "13": "./a6d5e45307f55c6affd2.jpeg", "14": "./016dd891469adadc6168.jpeg", "17": "./285f0d58a03bf8fdc25d.jpeg", "16": "./93ec01a0888245891642.jpeg", "18": "./7d2a19f6188557ac6a7f.jpeg", "18B": "./dc03a02c54264c809a33.jpeg", "19": "./9d6989fbc757c79bd7e4.jpeg", "08": "./35c009226fca41a1aa2a.jpeg"}
+ let lib=E('div','lib32'),review=E('div','review32');d.append(lib,review);lib.innerHTML='<h2>添加到我的副屏</h2>';let dict={"01": "./cfac65eaba70f714cfd9.jpeg", "02": "./6ef3cc38468ca6e2e6b0.jpeg", "03A": "./5e5d370f3cd92173fc9c.jpeg", "04": "./ba4ffb4782999a0f4c54.jpeg", "05": "./116ead0a9432347d20cc.jpeg", "06": "./3881625ddad452285514.jpeg", "07": "./41e3c565786e4556984b.jpeg", "09": "./b874ee8930cb065664bd.jpeg", "10": "./fba8ce5a5bf6c793ebb4.jpeg", "20": "./583bcf583da5e073343c.jpeg", "12": "./1be7e54cc2392ba17656.jpeg", "13": "./a6d5e45307f55c6affd2.jpeg", "14": "./016dd891469adadc6168.jpeg", "17": "./b1a99a8f5c8782080f05.jpeg", "16": "./93ec01a0888245891642.jpeg", "18": "./7d2a19f6188557ac6a7f.jpeg", "18B": "./dc03a02c54264c809a33.jpeg", "19": "./78b3f04d5a7389efc381.jpeg", "08": "./35c009226fca41a1aa2a.jpeg"}
  d.addEventListener('keydown',e=>{
  if(!e.key.startsWith('Arrow')||e.defaultPrevented)return
  let b=e.target,items=[...d.querySelectorAll('button:not(:disabled)')],cols=[...lib.querySelectorAll('button')],i=cols.indexOf(b),k=e.key.slice(5)
@@ -3869,4 +3869,12 @@ html body .screen .side .rail14 button.watch14{display:flex!important;flex-direc
 html body .screen .side .rail14 button.watch14>.photo14{width:100%;flex:none}
 html body .screen .side .rail14 button.watch14>.resume29{padding-inline:5cqw;width:100%;box-sizing:border-box}
 html body .screen .side .rail14 button.watch14>.resume29 b{display:block;font-size:min(14px,10.1cqw)!important;line-height:1.45;white-space:nowrap}
-</style><script>document.addEventListener('DOMContentLoaded',()=>{const a=document.createElement('a');a.href='./review.html';a.textContent='V41 · 评审图集 ↗';a.style='color:#a6eddb;text-decoration:none;white-space:nowrap;padding:6px';document.querySelector('.demo32')?.prepend(a)})</script></html>
+
+/* V42: keep one interactive target, paint the focus on its poster only. */
+html body .screen .side .folder22 .panel23 .rail14 button.rank14:is(:focus,:focus-visible,:hover){
+ outline:none!important;box-shadow:none!important;border-color:transparent!important;background:transparent!important
+}
+html body .screen .side .folder22 .panel23 .rail14 button.rank14:is(:focus,:focus-visible,:hover)>.photo14{
+ outline:2px solid #a6d9ff!important;outline-offset:-2px!important;box-shadow:none!important
+}
+</style><script>document.addEventListener('DOMContentLoaded',()=>{const a=document.createElement('a');a.href='./review.html';a.textContent='V42 · 评审图集 ↗';a.style='color:#a6eddb;text-decoration:none;white-space:nowrap;padding:6px';document.querySelector('.demo32')?.prepend(a)})</script></html>
