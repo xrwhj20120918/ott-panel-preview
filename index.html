@@ -442,8 +442,51 @@ function radio(m){
  const deck=box7(m,'fm22');deck.innerHTML='<b></b><strong></strong>';
  const row=box7(deck,'tuner22'),prev=action(row,'◀',()=>tune(-1,true)),dial=action(row,'',toggle,'disk22'),next=action(row,'▶',()=>tune(1,true));
  prev.ariaLabel='上一条';next.ariaLabel='下一条';dial.step=n=>tune(n,true);
- function toggle(){if(player.paused)player.play().catch(()=>{});else player.pause()}
- function tune(n,start){player?.pause();station=(station+n+5)%5;let i=station,a=player=new Audio(urls[i]);a.preload='none';deck.querySelector('b').textContent=i?albums[i-1]:'当前新闻';[...presets.children].forEach((x,j)=>x.classList.toggle('sel27',j===i));dial.animate([{transform:'rotate(-100deg)',opacity:.25},{transform:'rotate(0)',opacity:1}],{duration:450});deck.querySelector('strong').textContent=names[i];dial.onclick=toggle;dial.replaceChildren(image7(art[i]));dial.ariaLabel='播放或暂停';deck.classList.remove('playing');a.onplaying=()=>{if(a===player)deck.classList.add('playing')};a.onpause=()=>{if(a===player)deck.classList.remove('playing')};a.onended=()=>{if(player===a)tune(1,true)};a.onerror=()=>{if(player===a&&i===0){deck.querySelector('strong').textContent='中国之声 · 点击打开云听直播';dial.onclick=()=>window.open('https://www.radio.cn/pc-portal/erji/radioStation.html','_blank','noopener');return}if(player===a)deck.querySelector('strong').textContent='暂时无法播放，请检查网络或切换节目'};if(start)toggle()}
+const briefs43=['“雪龙”兄弟南极会师','崇太长江隧道建设迎来新进展','新能源汽车销量占比提升','金融服务如何支持消费','存贷款利息怎么算','中国电动汽车走进欧洲'];
+const native43=!!document.createElement('audio').canPlayType('application/vnd.apple.mpegurl');
+let clip43=0,local43=false,want43=false,wait43;
+function toggle(){
+ if(!player||player!==dial.audio43)return tune(0,true);
+ if(want43&&!player.error){want43=false;clearTimeout(wait43);player.pause();return}
+ if(player.error)return tune(0,true);
+ start43(player)
+}
+function start43(a){
+ want43=true;clearTimeout(wait43);
+ if(!local43)wait43=setTimeout(()=>{if(a===player&&want43&&a.readyState<2)fail43(a)},2600);
+ a.play().catch(e=>{if(e.name!=='AbortError'&&want43)fail43(a)})
+}
+function fail43(a){
+ if(player!==a||!m.isConnected)return;
+ clearTimeout(wait43);
+ if(!station&&!local43){load43(true,want43);return}
+ want43=false;deck.classList.remove('playing');deck.querySelector('strong').textContent='暂时无法播放，按确认键重试';
+ a.pause()
+}
+function load43(local,start){
+ clearTimeout(wait43);let old=player;
+ if(old){old.onended=old.onerror=old.onplaying=old.onpause=null;old.pause();old.removeAttribute('src');old.load()}
+ local43=local;want43=false;
+ const i=station,a=player=dial.audio43=new Audio();
+ a.preload='none';a.src=local?voices[clip43]:urls[i];
+ const label=local?briefs43[clip43]:names[i];
+ deck.querySelector('b').textContent=i?albums[i-1]:local?'新闻回听':'当前新闻';
+ deck.querySelector('strong').textContent=label;
+ dial.replaceChildren(image7(i?art[i]:sea));
+ function show(on){deck.classList.toggle('playing',on);dial.ariaLabel=(on?'暂停':'播放')+label}
+ show(false);
+ a.onplaying=()=>{if(a!==player||!want43||!m.isConnected){a.pause();return}clearTimeout(wait43);show(true)};
+ a.onpause=()=>{if(a===player)show(false)};
+ a.onended=()=>{if(a!==player||!m.isConnected)return;if(local){clip43=(clip43+1)%voices.length;load43(true,true)}else tune(1,true)};
+ a.onerror=()=>fail43(a);
+ if(start)start43(a)
+}
+function tune(n,start){
+ station=(station+n+5)%5;
+ [...presets.children].forEach((x,j)=>x.classList.toggle('sel27',j===station));
+ dial.animate([{transform:'rotate(-100deg)',opacity:.25},{transform:'rotate(0)',opacity:1}],{duration:450});
+ load43(station===0&&!native43,start)
+}
 prev.remove();next.remove();const presets=box7(deck,'row27');['新闻','人物','文化','演讲','人文'].forEach((x,i)=>action(presets,x,()=>tune(i-station,true)));deck.append(E('small','','试试跟我说　“换个频道”　“听文化”'));urls.unshift('https://ngcdn001.cnr.cn/live/zgzs/index.m3u8');art.unshift(art[0]);names.unshift('中国之声 · 新闻直播');station=0;tune(0,false)
 }
 
@@ -2921,8 +2964,8 @@ function filmView(body,W){
  b.onfocus=()=>{group22.style.setProperty('--tone23',colors[i]);group22.style.setProperty('--art23','url('+b.firstChild.src+')');bubbles.innerHTML=[q,t[1],t[2]].map((title,j)=>'<div class="topic39"><b># '+title+'</b><small>讨论 '+[['12.6 万','8.3 万','4.2 万'],['3.2 万','2.7 万','1.9 万'],['1.8 万','1.3 万','9.1 千'],['8.9 千','6.2 千','4.7 千']][i][j]+'　·　'+['🔥 上升中','持续热议','新上榜'][j]+'</small></div>').join('')};b.onmouseenter=b.onfocus});shows.firstChild.onfocus();
  const sets22=[
  ['最近都在追啥','云初令 此刻的生活 疾风劲草'],['我想看喜剧','抓娃娃 飞驰人生2 夏洛特烦恼'],['想看点悬疑','神探狄仁杰 突围 火场追凶'],['来部下饭剧','小巷人家 多喜一家人 四喜'],['换点轻喜剧','西虹市首富 夏洛特烦恼 抓娃娃'],['来点古装剧','两京十五日 甄嬛传 古乐风华录'],['想看都市剧','北京青年 欢乐颂 小欢喜'],['重温老剧','功勋 人间正道是沧桑 小巷人家'],['陪孩子看动画','大闹天宫 马达加斯加 哪吒闹海'],['想看合家欢','小欢喜 小巷人家 多喜一家人'],['看沈腾的电影','夏洛特烦恼 西虹市首富 飞驰人生2'],['想看探案剧','神探狄仁杰 疾风劲草 火场追凶'],['看看年代剧','小巷人家 功勋 四喜'],['来点爆笑电影','飞驰人生2 抓娃娃 西虹市首富'],['来点职场剧','欢乐颂 突围 北京青年']];
- shows.onscroll=()=>{let i=Math.round(shows.scrollLeft/(shows.children[1].offsetLeft-shows.children[0].offsetLeft));shows.children[i]?.onfocus()};shows.querySelectorAll('button').forEach(b=>{let f=b.onfocus;b.onmouseenter=null;b.onfocus=()=>{f();if(document.activeElement===b)b.scrollIntoView({block:'nearest',inline:'center'})}});let prompts=box7(talk,'ask22'),depth=0;
- function choose22(i){[...prompts.children].forEach(b=>{b.disabled=true;b.classList.toggle("used39",b.textContent.includes(sets22[i][0]))});depth++;const out=box7(talk,'out22');out.replaceChildren(E('h4','',sets22[i][0]));const row=rail14(out,'picks15');sets22[i][1].split(' ').forEach(n=>{const b=action(row,'',()=>play32(n));art8(b,n);b.append(E('strong','',n))});out.style.setProperty('--cover23','url('+row.firstChild.firstChild.src+')');if(depth<5)prompts=box7(talk,'ask22');if(depth<5)[0,1,2].forEach(d=>{let j=depth*3+d;action(prompts,'✦ '+sets22[j][0],()=>choose22(j))});if(depth===5)talk.append(E('div','voice29','没有你想看的？试试对我说“东北幽默喜剧”、“我要看沈腾演的电影”'));goto14(row.firstChild);out.scrollIntoView({block:'nearest'})}
+ shows.onscroll=()=>{let i=Math.round(shows.scrollLeft/(shows.children[1].offsetLeft-shows.children[0].offsetLeft));shows.children[i]?.onfocus()};shows.querySelectorAll('button').forEach(b=>{let f=b.onfocus;b.onmouseenter=null;b.onfocus=()=>{f();if(document.activeElement===b)b.scrollIntoView({block:'nearest',inline:'start'})}});let prompts=box7(talk,'ask22'),depth=0;
+ function choose22(i){[...prompts.children].forEach(b=>{b.disabled=true;b.classList.toggle("used39",b.textContent.includes(sets22[i][0]))});depth++;const out=box7(talk,'out22');out.replaceChildren(E('h4','',sets22[i][0]));const row=rail14(out,'picks15');sets22[i][1].split(' ').forEach(n=>{const b=action(row,'',()=>play32(n));art8(b,n);b.append(E('strong','',n))});out.style.setProperty('--cover23','url('+row.firstChild.firstChild.src+')');if(depth<5)prompts=box7(talk,'ask22');if(depth<5)[0,1,2].forEach(d=>{let j=depth*3+d;action(prompts,'✦ '+sets22[j][0],()=>choose22(j))});if(depth===5)talk.append(E('div','ideas43','<b>✦　还没挑到？试试这样说</b><div>“来部东北幽默喜剧”</div><div>“我要看沈腾演的电影”</div>'));goto14(row.firstChild);out.scrollIntoView({block:'nearest'})}
  sets22.slice(0,3).forEach(([n],i)=>action(prompts,n,()=>choose22(i)))
  disc.replaceChildren();disc.classList.add('disc19');disc.setAttribute('aria-label','好运抽片');
  const machine=box7(disc,'stage19');machine.innerHTML='<div class="base19">MYSTERY MOVIE COLLECTION</div><div class="vinyl14"><div></div></div><b>转出一张影碟，把今晚的故事贴在碟面上。</b>';
@@ -2979,7 +3022,7 @@ function captureView(body,W){
  孙俪:'孙俪，中国内地女演员。她从《玉观音》走入大众视野，在《甄嬛传》《芈月传》《那年花开月正圆》中塑造了不同历史背景下的女性形象，也出演了都市剧《安家》。',
  蒋欣:'蒋欣，中国内地女演员。代表作包括《甄嬛传》《欢乐颂》《小巷人家》。从古装剧到现实题材，她擅长通过细微的语气变化，表现人物强势外表下的敏感与柔软。'
  };
- let txt=text15[actor];if(txt.length>100)txt=txt.slice(0,100).replace(/[^。！？]*$/,'');info.append(E('p','bio22',txt));
+ let txt=text15[actor];if(txt.length>100)txt=txt.slice(0,100).replace(/[^。！？]*$/,'');info.append(E('div','role43','<b>'+actor+'</b><span>剧中饰演</span><strong>'+role+'</strong>'),E('p','bio22',txt));
  info.append(E('h4','','相关剧集'));const related=rail14(info,'related14');
  works.forEach(n=>{const b=action(related,'',()=>moviePage(n));art8(b,n);b.append(E('strong','',n))});
  const rel=box7(info,'rel15');rel.append(E('h4','','人物关系'));
@@ -3004,6 +3047,11 @@ function captureView(body,W){
  function place(j){const [n,img,copy]=spots[j];cover.replaceChildren(image7(img),E('h4','',n),E('p','',copy))}
  place(0);
  const related=classic?[['横店美食','东阳沃面','汤汁浓稠，面里常配时蔬和肉丝。','东阳土鸡煲','可以和家人一起分食的本地家常菜。'],['横店游玩','明清宫苑','沿中轴线走，看宫门和院落怎样层层展开。','广州街 · 香港街','从古装布景切换到近代街景。']]:[['青岛美食','鲅鱼水饺','鲅鱼肉拌上韭菜，沿着老城找一家现包水饺店。','辣炒蛤蜊','台东夜市的海鲜排档里，常能看到这道家常菜。'],['青岛游玩','里院漫步','从大鲍岛到中山路，留意临街店铺背后的院子。','崂山看海','把山海步道单独放在半天里，慢慢走到观景处。']];
+ const rail43=rail14(cover,'scenes43'),heading43=cover.querySelector('h4'),copy43=cover.querySelector('p');
+ cover.firstElementChild.replaceWith(rail43);
+ function show43(j){heading43.textContent=(j?'周边 · ':'拍摄地 · ')+spots[j][0];copy43.textContent=spots[j][2]}
+ spots.forEach(([title,src],j)=>{let b=action(rail43,'',()=>{show43(j);sheet(title,p=>{p.append(image7(src),E('p','',spots[j][2]))})});b.append(image7(src));b.ariaLabel=title;b.onfocus=()=>{show43(j);b.scrollIntoView({block:'nearest',inline:'start'})}})
+ rail43.onscroll=()=>show43(rail43.scrollLeft>(rail43.scrollWidth-rail43.clientWidth)/2?1:0);
  const sets15=[...related,[classic?'宫苑取景':'里院取景',spots[0][0],spots[0][2],spots[1][0],spots[1][2]],classic?['历史原型','宫殿布局','前朝与后寝分区，从宫门和院落的位置可以分辨用途。','戏里与戏外','人物对白和日常冲突经过戏剧化处理。']:['打卡路线','上午 · 大鲍岛','沿街巷看里院，从海泊路步行至中山路。','下午 · 栈桥','沿中山路向南走到海边，傍晚在栈桥看老城天际线。']];
  if(!classic)sets15.push(['海边日落','栈桥回望','沿栈桥向海里走，回头看红瓦屋顶。','换个角度','再到西侧岸边，等桥身在海面投出倒影。'],['镜头里的烟火气','门帘的声音','珠帘的碰撞声是赛家人进出的信号。','院落里的对话','一扇窗把院内与屋内的生活连了起来。'],['老城怎么拍','街巷取景','用门框收住远处的街巷，画面更有纵深。','海湾取景','在岸边留出一半海面，把楼群和倒影一起收入画面。'])
  else sets15.push(['宫墙配色','朱红与金黄','看屋顶与墙面的色彩对比。','白石台阶','石阶勾勒出建筑的层次。'],['人物走位','殿内','观察谁坐在正中。','殿外','从随行次序看人物身份。'])
@@ -3012,6 +3060,7 @@ const route=classic?['明清宫苑','宫墙长街','御花园']:['大鲍岛','�
  const layers=['剧中美食 剧中游玩场所 隐藏彩蛋 服化道','视听语言 演员表演 台词文本','人物塑造 叙事节奏 剧情逻辑','原型参考 符号意象&片名 时代背景','主创幕后 结局解读 受众争议'];
  const text=['','', '留意每次进门时谁先开口，重看时会发现一家人的默契。','木椅、珠帘和窗边的春联，把年代感藏在了寻常物件里。','珠帘先响，人物随后才入画。观众和屋里的人同时知道有人来了。','梁冠华把话说到一半停下来，目光先扫过家人。一句家常话里就有了犹豫。','同一句“吃饭了”，在争执之后听起来更像递给家人的台阶。','赛家的长辈总想替孩子拿主意，越是操心，越容易让人感到压力。','一场争执之后接上安静的院落，给观众留出回味的时间。','回看家人各自听到消息的先后顺序，就能理解他们为什么做出不同选择。','胶东里院的公共空间让邻里生活交织在一起，可以对照剧中的相处方式。','“多喜”既是名字，也像一家人对好日子的期盼。','从小院里的家具、家电和衣着寻找故事发生年代的线索。','看群戏时留意门口、窗边和桌旁的调度，一个镜头能同时装下几种反应。','把最后一次团聚与开场对照，看看谁先放下了坚持。','家人替自己做决定，是体贴还是越界？换到孩子的视角再看一遍。'];
  let level=0;function suggest(){tabs.replaceChildren();if(level===5){tabs.remove();return}
+ if(!level)action(tabs,'名场景打卡',()=>{level++;const c=box7(details,'reply14 journey23');c.append(E('h4','','名场景打卡 · '+(classic?'宫墙长街':'赛家小院')),image7(classic?studio:document.querySelector('.side .shot14 img')?.src||town),E('p','',classic?'沿红墙一侧站定，让长街从身后延伸，留出远处的宫门。':'站在珠帘旁边，让窗框和门帘留在画面两侧，拍一张推门回家的合影。'));suggest();c.tabIndex=-1;c.focus();c.scrollIntoView({block:'nearest'})})
  layers[level].split(' ').forEach((name,j)=>action(tabs,name,()=>{let k=level*3+j+(level?1:0);level++;const card=box7(details,'reply14 journey23');
  if(k===1){
  card.innerHTML='<small>取景地图　/　'+(classic?'横店':'青岛')+'</small><h4>'+ (classic?'沿宫墙走进戏里':'从里院一路走到海边')+'</h4><div class="map23"><svg viewBox="0 0 340 128" width="100%"><defs><pattern id="streets23" width="54" height="32" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)"><path d="M0 0H54V32H0Z" fill="#19394a" stroke="#365463" stroke-width="2"/></pattern></defs><rect width="340" height="128" fill="url(#streets23)"/><path d="M-5 18L110 124 280 32M94 -8L195 134M0 80L240 0" stroke="#476879" stroke-width="5" fill="none"/><path d="M0 126Q110 92 181 110T340 68V130H0" fill="#0a6076"/><path d="M43 37L94 63 159 40 190 75 246 54 278 101" stroke="#63ecce" stroke-width="4" stroke-linejoin="round" fill="none"/><g fill="#47d7c5" stroke="white" stroke-width="2"><circle cx="43" cy="37" r="5"/><circle cx="159" cy="40" r="5"/></g><path fill="#ff607c" d="M278 102 Q250 70 278 68 Q306 70 278 102"/><circle cx="278" cy="80" r="5" fill="white"/><g fill="white" font-size="12"><text x="23" y="25">'+route[0]+'</text><text x="137" y="27">'+route[1]+'</text><text x="293" y="88">'+route[2]+'</text></g></svg></div><div class="route23">'+route.join('　→　')+'</div>';
@@ -3222,7 +3271,8 @@ function revise(body){if(body.dataset.revised)return;body.dataset.revised='1';co
  function sky(i){clear(w);w.classList.add('sky27');let [city,z,t,weather]=cities[i],tom=slot32===2;t+=tom?-2:0
  let b=btn(w,city+' ﹀',()=>sheet('切换城市',p=>cities.forEach(([x],j)=>btn(p,x,()=>{set('city',j);sky(j);closePage()}))));b.style.float='right'
  let hint=slot32===3?['海边有风，揣上热茶去看海吧','阳光正好，出去晒晒太阳吧','雨天也能出门，去博物馆走走吧','风有点大，今天约在室内吧'][i]:['海风有点凉，出门把围巾绕一圈吧','太阳很好，别忘了喝水','带把伞，别让小雨打乱脚步','风大，记得扣好外套'][i]
- add(w,[tom?'明日':'现在','体感'].map((x,j)=>'<span>'+x+' <b>'+(t-j*2)+'°</b> <small>比'+(tom?'今天':'昨天')+['低','高','低','低'][i]+(2+j)+'°</small></span>').join(''),'temp39');add(w,weather+'　·　'+hint,'warm39')}
+ let range=add(w,'<span>'+(tom?'明日':'今天')+'　'+weather+'</span><em>最低 '+(t-[4,6,3,4][i])+'°</em><i></i><em>最高 '+(t+[2,3,4,2][i])+'°</em>','range43');
+ add(w,[tom?'明日':'实时','体感'].map((x,j)=>'<span>'+x+' <b>'+(t-j*2)+'°</b> <small>比'+(tom?'今天':'昨天')+['低','高','低','低'][i]+(2+j)+'°</small></span>').join(''),'temp39');add(w,hint,'warm39')}
  sky(get('city',0))
  function notes(){clear(m,'家庭留言与提醒');let items=get('notes',[]).map(x=>typeof x==='string'?{text:x,type:+/今晚|明天|点|时|周|:|：|分钟/.test(x)}:x)
  ;['留言','提醒'].forEach((t,i)=>{let group=add(m,'<b>'+(i?'◷ ':'✉ ')+t+'</b>','board29 b'+i);if(!items.some(x=>x.type===i))add(group,i?'暂时没有提醒':'今天没有留言','empty29');items.forEach((x,j)=>{if(x.type===i)btn(group,(!i&&!x.read?'● 未读　':i&&due38(x.text)?'即将到期　':'')+x.text,()=>sheet(t,p=>{if(!i){x.read=true;set('notes',items);notes()}add(p,esc(x.text));btn(p,i?'完成提醒':'移除留言',()=>{items.splice(j,1);set('notes',items);notes();closePage()})}))})})
@@ -3240,7 +3290,7 @@ function revise(body){if(body.dataset.revised)return;body.dataset.revised='1';co
  route()
  const [mins38,bat38,weak38]=health38();clear(u,'电视使用简报');add(u,'今日开机　<b style="font-size:24px">'+Math.floor(mins38/60)+' 小时 '+mins38%60+' 分</b><small>已陪伴 816 天　·　屏幕累计 1,936 小时</small><div style="display:flex;align-items:end;justify-content:space-around">'+[1.5,3,2.1,1,2.5,1.8,mins38/60].map((v,i)=>'<center>'+v+'<div style="width:17px;height:'+v*26+'px;border-radius:6px;background:'+(i===6?'#99efd7':'#5987b4')+'"></div><small>'+(i===6?'今天':(new Date(Date.now()-(6-i)*86400000).getDate()+'日'))+'</small></center>').join('')+'</div>');add(u,'网络　'+(weak38?'弱 · 请检查连接':'强')+'　　CPU　52℃　　内存　63%<br><span style="color:#ffd193">遥控器电量 '+bat38+'%'+(bat38<=20?' · 建议备好电池':'')+'</span><small>屏幕状态良好，暂不需要保养</small>');btn(u,'常用应用　腾讯视频 · 爱奇艺　›',()=>sheet('应用使用',p=>add(p,''+(mins38===75?'腾讯视频　40 分钟<br>爱奇艺　25 分钟<br>芒果 TV　10 分钟':'腾讯视频　68 分钟<br>爱奇艺　42 分钟<br>芒果 TV　25 分钟')+'')))
  let grid=l.querySelector('.icons9'),feed=l.querySelector('.feed9')
- if(grid){grid.style.cssText='display:flex!important;overflow:auto;scrollbar-width:none';let places=['船歌鱼水饺','海边咖啡','小鱼山','燕儿岛公园','青岛雕塑馆','国信体育馆','凤凰之声大剧院'];let seq=0
+ if(grid){let digest=E('div','city43','<small>青岛　/　12 月活动精选</small><b>白天登崂山，晚上听新年音乐会</b><p>青岛本月推出 155 项文旅活动，登山、看海、泡温泉都能安排。</p><div><strong>12.30　19:30</strong>　青岛大剧院</div><span>维也纳皇家乐团新年音乐会</span>');grid.before(digest);grid.style.cssText='display:flex!important;overflow:auto;scrollbar-width:none';let places=['船歌鱼水饺','海边咖啡','小鱼山','燕儿岛公园','青岛雕塑馆','国信体育馆','凤凰之声大剧院'];let seq=0
  ;[...grid.children].forEach((b,i)=>{b.style.flex='0 0 52px';let old=b.onclick;b.onclick=async()=>{let id=++seq;old.call(b);if(i===7)return
  function place(name,addr){let y=action(feed,'',()=>{let d=dialog();add(d,'<h2>'+esc(name)+'</h2>'+esc(addr));btn(d,'设为目的地',()=>{route(name);d.close()});btn(d,'关闭',()=>d.close())});y.append(E('b','event9','⌖'),E('div','',esc(name)+'<small>'+esc(addr)+'</small>'))}
  place(places[i],'青岛 · '+b.innerText.trim());let key=sessionStorage.amap27;if(key)try{let res=await fetch('https://restapi.amap.com/v5/place/text?'+new URLSearchParams({key,region:'青岛',keywords:b.innerText.trim().split('\n').pop(),page_size:5}));let data=await res.json();if(id!==seq)return;if(data.pois?.length){feed.replaceChildren();data.pois.forEach(x=>place(x.name,String(x.address)))}else btn(feed,'未获取高德数据 · 重新配置',setup)}catch{btn(feed,'连接失败 · 重新配置',setup)}
@@ -3312,7 +3362,7 @@ function enrich32(id,m){
  }else{cover.replaceChildren();if(img)cover.append(image7(img));cover.append(E('p','',desc))}
  }else m.prepend(E('p','',desc));if(!valid&&!samples[state.scene]&&!film32){m.replaceChildren(E('h3','','“剧”周边'),E('p','',desc));action(m,'了解画面',()=>sheet(name,p=>{p.append(E('p','',plots[name]||desc));if(img)p.append(image7(img))}))}else if(film32){m.querySelector('.watch15').textContent='正在观看的是《'+name+'》';let tags=m.querySelector('.suggest22'),details=m.querySelector('.more14'),level=0;function next(){tags.replaceChildren();let groups=['剧中美食 剧中游玩场所 隐藏彩蛋 服化道','视听语言 演员表演 台词文本','人物塑造 叙事节奏 剧情逻辑','原型参考 符号意象&片名 时代背景','主创幕后 结局解读 受众争议'];if(level===5)return;groups[level].split(' ').forEach(x=>action(tags,x,()=>{let card=E('div','reply14 journey23');card.append(image7(img),E('h4','',x),E('p','','《'+esc(name)+'》 · 当前画面暂未确认相关细节。'));details.append(card);level++;next();card.scrollIntoView({block:'nearest'})}))}if(tags)next()}}
  }
- if(id==='07')m.querySelectorAll(".watch15").forEach(x=>x.remove());if(id==="06")m.prepend(E("h3","","这里我看到了"));if(id==='20'){if(slot32===1&&now38()>=900)m.querySelector('h3').firstChild.textContent='自选收盘回顾';let voice=m.querySelector('.voice29');if(voice){voice.tabIndex=0;voice.onkeydown=e=>{if(e.key==='Enter')voice.click()}}}
+ if(id==='07')m.querySelectorAll(".watch15").forEach(x=>x.remove());if(id==="06")m.prepend(E("h3","","画面里我看到了"));if(id==='20'){if(slot32===1&&now38()>=900)m.querySelector('h3').firstChild.textContent='自选收盘回顾';let voice=m.querySelector('.voice29');if(voice){voice.tabIndex=0;voice.onkeydown=e=>{if(e.key==='Enter')voice.click()}}}
  if(id==='18B'){m.insertAdjacentHTML('afterbegin','<div class="recap32">'+(slot32===4?'冰箱里还有排骨和青菜，今晚可以炖排骨、炒青菜。':slot32===1?'门铃记录　10:24 · 一位未识别访客按铃':'夜间模式 · 客厅灯光调暗，空调切换舒睡')+'</div>')}
  if(id==='19'&&slot32===3){let el=m.querySelectorAll('.photo27 button')[1];if(el){el.querySelector('span').textContent='三年前的今天 · 海边合影';el.parentNode.prepend(el)}}
  if(id==='12'){m.addEventListener('focusin',e=>{let b=e.target.closest('button');if(!b||!b.querySelector('.float14,.tip21')&&!b.matches('.summary14'))return;main.querySelector('.brief32')?.remove();let el=E('div','left32 brief32'),im=side.querySelector('[data-widget="09"] button img');el.append(E('div','newsicon32','今日<br>简报'));el.append(E('div','','<small>AI 新闻简报</small><h2>'+esc(b.querySelector('h4')?.textContent||b.firstChild.textContent)+'</h2><p>'+esc(b.querySelector('.float14,.tip21,p')?.textContent||'')+'</p>'));main.append(el)});m.onfocusout=e=>{if(!m.contains(e.relatedTarget))main.querySelector('.brief32')?.remove()}}
@@ -3328,7 +3378,7 @@ function edit32(){
  siblings.forEach(el=>el.inert=true)
  d.onclose=()=>{siblings.forEach(el=>el.inert=false);d.remove();side.querySelector('.custom32 button')?.focus({preventScroll:true})}
  d.onkeydown=e=>{e.stopPropagation();if(e.key==='Escape'){e.preventDefault();d.close()}}
- let lib=E('div','lib32'),review=E('div','review32');d.append(lib,review);lib.innerHTML='<h2>添加到我的副屏</h2>';let dict={"01": "./cfac65eaba70f714cfd9.jpeg", "02": "./6ef3cc38468ca6e2e6b0.jpeg", "03A": "./5e5d370f3cd92173fc9c.jpeg", "04": "./ba4ffb4782999a0f4c54.jpeg", "05": "./116ead0a9432347d20cc.jpeg", "06": "./3881625ddad452285514.jpeg", "07": "./41e3c565786e4556984b.jpeg", "09": "./b874ee8930cb065664bd.jpeg", "10": "./fba8ce5a5bf6c793ebb4.jpeg", "20": "./583bcf583da5e073343c.jpeg", "12": "./1be7e54cc2392ba17656.jpeg", "13": "./a6d5e45307f55c6affd2.jpeg", "14": "./016dd891469adadc6168.jpeg", "17": "./b1a99a8f5c8782080f05.jpeg", "16": "./93ec01a0888245891642.jpeg", "18": "./7d2a19f6188557ac6a7f.jpeg", "18B": "./dc03a02c54264c809a33.jpeg", "19": "./78b3f04d5a7389efc381.jpeg", "08": "./35c009226fca41a1aa2a.jpeg"}
+ let lib=E('div','lib32'),review=E('div','review32');d.append(lib,review);lib.innerHTML='<h2>添加到我的副屏</h2>';let dict={"01": "./3f5a090c9575098f0fa4.jpeg", "02": "./ad0d55202d8c41187249.jpeg", "03A": "./e982e85078623f7f7cbd.jpeg", "04": "./e6e137beff4128ddb0af.jpeg", "05": "./6eb7b30f2072f3a5fa63.jpeg", "06": "./8cf6f5dc99ca7fdd584a.jpeg", "07": "./47feddb2d1d44d70d204.jpeg", "09": "./af46fc8bab72aaa46f0d.jpeg", "10": "./1009f5733e59512b6685.jpeg", "20": "./28df06fb671e0486cbb9.jpeg", "12": "./71e0f3b78d19831232f7.jpeg", "13": "./5f30898b8bc5128b4e35.jpeg", "14": "./debe3eef688e44b60c91.jpeg", "17": "./35512c0e051e052ba14b.jpeg", "16": "./93ec01a0888245891642.jpeg", "18": "./51d32b30be98c1f6d2aa.jpeg", "18B": "./f411ee27cd29f47d8328.jpeg", "19": "./d2a5970322699cac956a.jpeg", "08": "./27401512dbc9f0db06f1.jpeg"}
  d.addEventListener('keydown',e=>{
  if(!e.key.startsWith('Arrow')||e.defaultPrevented)return
  let b=e.target,items=[...d.querySelectorAll('button:not(:disabled)')],cols=[...lib.querySelectorAll('button')],i=cols.indexOf(b),k=e.key.slice(5)
@@ -3363,6 +3413,7 @@ newSide=function(){
  for(let src of orig32){if(!src.files.some(f=>ids.includes(f.id)))continue;newTab=src.t;legacy32();side.querySelectorAll('.tabbody>[data-widget]').forEach(el=>{let id=el.dataset.widget;if(ids.includes(id)){nodes[id]=el;enrich32(id,el)}})}
  newTab=t;let body=newTabs();nav32(t);if(moveFirst35)side.querySelector('.tabs').style.setProperty('display','none','important')
  if(custom){body.append(E('div',ids.length?'custom32 mine36':'custom32',ids.length?'<b>我的副屏</b><span>'+ids.length+' 张卡片</span>':'<h2>自己的副屏，自己做主</h2><p>选择喜欢的卡片，每次按 AI 键都先看到它们。</p>'));let edit=action(body.firstChild,ids.length?'编辑卡片':'＋ 添加卡片',edit32);if(ids.length)edit.insertAdjacentHTML('afterbegin','<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5l5 5M4 20l4.6-1L21 6.6a2 2 0 0 0 0-2.8l-.8-.8a2 2 0 0 0-2.8 0L5 15.4Z"/></svg>')}
+ if(t==='陪看'&&!moveFirst35)body.append(E('div','ai43','<i>✦</i><b>海尔视听 AI</b><span>基于当前画面总结生成</span>'))
  ids.forEach(k=>{if(nodes[k])body.append(nodes[k])})
  if(custom&&ids.length)body.append(body.querySelector('.custom32'))
  body.scrollTop=0;updateOutside()
@@ -3405,7 +3456,7 @@ const maps39=["./e9bf919c83f6099a05ad.jpeg", "./fcab4db11ff4a2320e2f.jpeg", "./0
  m.replaceChildren(E('h3','','出行路线'),E('div','endpoints39','万科·未来城4期诚园 → 海尔工业园'),box,road,options)
  function draw(i){box.innerHTML='<img alt="百度地图 · '+data[i][3]+'" src="'+maps39[i]+'">';road.textContent='途经 '+data[i][3];[...options.children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j))}
  data.forEach(([min,km,count],i)=>{let b=action(options,'',()=>draw(i));b.innerHTML='<b>'+min+' 分钟</b><small>'+km+' 公里 · '+count+' 个灯</small>'+(i?'方案 '+(i+1):'推荐');b.onfocus=()=>draw(i)})
- draw(0);if(hint){hint.classList.add('voice29');m.append(hint)}
+ draw(0);if(hint){hint.textContent='试试对我说“去海尔工业园堵不堵？”';hint.classList.add('voice29');m.append(hint)}
  }
 }
 window.addEventListener('keydown',e=>{
@@ -3877,4 +3928,32 @@ html body .screen .side .folder22 .panel23 .rail14 button.rank14:is(:focus,:focu
 html body .screen .side .folder22 .panel23 .rail14 button.rank14:is(:focus,:focus-visible,:hover)>.photo14{
  outline:2px solid #a6d9ff!important;outline-offset:-2px!important;box-shadow:none!important
 }
-</style><script>document.addEventListener('DOMContentLoaded',()=>{const a=document.createElement('a');a.href='./review.html';a.textContent='V42 · 评审图集 ↗';a.style='color:#a6eddb;text-decoration:none;white-space:nowrap;padding:6px';document.querySelector('.demo32')?.prepend(a)})</script></html>
+html body .screen .side .talk23 .group22 .rail14.shows14{gap:10px!important;scroll-padding:0;align-items:start!important}
+html body .screen .side .talk23 .group22 .rail14.shows14 button.show14{flex:0 0 84%!important;aspect-ratio:2.05!important;height:auto!important;min-height:0!important;overflow:hidden!important;position:relative}
+html body .screen .side .talk23 .group22 .rail14.shows14 button.show14 img{position:absolute;inset:0;object-position:50% 27%}
+.ideas43{margin-top:15px;padding:13px 16px;background:linear-gradient(105deg,#938cff25,transparent);border-radius:14px;color:#d4dcff;font:14px/1.8 system-ui}
+.ideas43 b{color:#c6c0ff;font-size:13px}
+.ai43,.role43,.range43{display:flex;align-items:center;gap:10px}
+.ai43{padding:5px 9px 14px;color:#def1ff;font-size:14px;letter-spacing:.4px}
+.ai43 i{font:23px system-ui;color:#abdeff;text-shadow:0 0 13px #69aeff}
+.ai43 span,.role43 span{font-size:12px;color:#a8bfd4}
+.ai43 span{margin-left:auto}
+.role43{background:linear-gradient(100deg,#499dff26,#98aff308);border-radius:12px;padding:12px 14px;margin-top:12px;font-size:16px}
+.role43 strong{color:#aedcff}
+html body .screen .side .location14 .scenes43{display:flex;overflow-x:auto;gap:10px;padding:0!important;scroll-snap-type:x mandatory;scrollbar-width:none}
+html body .screen .side .location14 .scenes43 button{flex:0 0 81%!important;padding:0!important;scroll-snap-align:start;border-radius:12px}
+html body .screen .side .location14 .scenes43 img,.screen .side .journey23>img{width:100%!important;height:auto!important;max-height:146px;aspect-ratio:2.15!important;object-fit:cover}
+.range43{min-height:40px;font:13px system-ui;color:#d3e5f5;gap:8px}
+.range43 em{font-style:normal;font-size:12px}
+.range43 i{height:4px;width:13%;border-radius:8px;background:linear-gradient(90deg,#86dbff,#ffe0a5)}
+.screen .side .temp39{display:grid;grid-template-columns:1fr 1fr;clear:both;gap:16px;margin:2px 0 6px}
+.temp39 span{font-size:14px;color:#c6dcf2}
+.temp39 span+span{border-left:1px solid #ffffff30;padding-left:16px}
+.screen .side .temp39 b{font:400 42px/1.1 system-ui;letter-spacing:-2px;vertical-align:middle}
+.city43{padding:16px;margin:8px 0 16px;background:radial-gradient(ellipse at top right,#42648a,#213355 65%,#1d3047);border-radius:16px;font-size:14px}
+.city43 b{display:block;font-size:17px;margin:8px 0}.city43 p{color:#d6e1ef;line-height:1.55;margin:6px 0 12px}
+.city43 div{border-top:1px solid #fff2;padding:10px 0 4px}.city43 strong,.city43 small{color:#b2deff}
+.screen .side .suggest22:has(button:nth-child(5)){display:flex!important;flex-wrap:wrap!important;justify-content:flex-start!important;gap:6px!important}
+html body .screen .side .tabbody .suggest22:has(button:nth-child(5)) button{flex:1 0 29%!important;min-width:0!important;padding-inline:4px!important}
+html body .screen .side .talk23 .group22 .rail14.shows14 button.show14:first-child img{object-position:50% 36%}
+</style><script>document.addEventListener('DOMContentLoaded',()=>{const a=document.createElement('a');a.href='./review.html';a.textContent='V43 · 评审图集 ↗';a.style='color:#a6eddb;text-decoration:none;white-space:nowrap;padding:6px';document.querySelector('.demo32')?.prepend(a)})</script></html>
