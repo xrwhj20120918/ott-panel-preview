@@ -3421,7 +3421,7 @@ newSide=function(){
 let media32=''
 let upload32=document.createElement('input');upload32.type='file';upload32.accept='video/*';upload32.onchange=()=>{if(upload32.files[0]){if(media32)URL.revokeObjectURL(media32);media32=URL.createObjectURL(upload32.files[0]);videoBtn32.textContent='已载入演示视频'}}
 let videoBtn32=action(tools32,'载入演示视频',()=>upload32.click())
-window.addEventListener('keydown',e=>{if(e.key==='Escape'&&e.target.closest('.editor32')){e.preventDefault();e.target.closest('dialog').close()}if(e.target.closest('.editor32,.demo32'))e.stopImmediatePropagation()},true)
+window.addEventListener('keydown',e=>{if(e.key==='Escape'&&e.target.closest('.editor32')){e.preventDefault();e.target.closest('dialog').close()}if(e.target.closest('.editor32,.demo32')&&e.key.toLowerCase()!=='f')e.stopImmediatePropagation()},true)
 
 const oldStock32=()=>document.activeElement.closest('.ticker30')?.removeStock
 menu=function(){if(oldStock32())return oldStock32()();rawMenu32()}
@@ -3463,6 +3463,45 @@ window.addEventListener('keydown',e=>{
  let b=e.target.closest?.('button.ticker30,.preview39')
  if(b&&e.key==='Enter'){e.stopImmediatePropagation();e.preventDefault();if(!e.repeat)b.onpointerdown()}
 },true)
+
+;(()=>{
+ const root=document.documentElement;
+ let native=false,previous,scrollY44=0;
+ const entry=action(tools32,'⛶  全屏演示',toggle44,'full44');
+ entry.title='全屏演示 (F) · A 唤醒副屏 · Esc 退出';
+ const exit=action(document.body,'退出全屏  Esc',toggle44,'exit44');
+ exit.hidden=true;
+ function display(on){
+   root.classList.toggle('demoFull44',on);
+   root.classList.toggle('tvFull44',on&&!window.gallery32);
+   exit.hidden=!on;
+   entry.textContent=on?'退出全屏':'⛶  全屏演示';
+   if(on){entry.blur();if(!window.gallery32)window.scrollTo(0,0)}
+   else{native=false;window.scrollTo(0,scrollY44);if(previous?.isConnected)previous.focus({preventScroll:true})}
+ }
+ async function toggle44(){
+  if(root.classList.contains('demoFull44')){
+   if(document.fullscreenElement)await document.exitFullscreen();if(root.classList.contains('demoFull44'))display(false);
+   return
+  }
+  scrollY44=window.scrollY;previous=document.activeElement;
+  display(true);
+  try{await root.requestFullscreen({navigationUI:'hide'})}
+  catch{
+   if(!root.classList.contains('demoFull44'))return;
+   const help=E('div','help44','已隐藏演示工具栏，浏览器仍显示顶部时，请用浏览器全屏快捷键');
+   exit.before(help);setTimeout(()=>help.remove(),3800)
+  }
+ }
+ document.addEventListener('fullscreenchange',()=>{if(document.fullscreenElement===root)native=true;else if(native)display(false)});
+ window.addEventListener('keydown',e=>{
+   if(e.ctrlKey||e.metaKey||e.altKey||e.target.closest?.('input,select,textarea,[contenteditable=true],dialog'))return;
+   const on=root.classList.contains('demoFull44'),k=e.key.toLowerCase();
+   if(k==='f'||on&&k==='escape'||on&&k==='a'&&!window.gallery32){
+    e.preventDefault();e.stopImmediatePropagation();if(!e.repeat){if(k==='a')ai();else toggle44()}
+   }
+ },true);
+})();
 
 window.ottExtension={tabs:tabs32,state,scenes,setScene,selectTab,ai,close:closeCompanion,menu,key,news:A.news,sports,sport(k){if(sports[k]){state.sport=k;if(companionOpen&&newTab==='主场时刻')newSide();extensionMain()}},phase(k){state.phase=k;if(newTab==='主场时刻')newSide()},foodAdd(key,n=1){state.basket[key]=(state.basket[key]||0)+n;newSide()},order(step=2){state.foodStep='订单接续';state.orderStep=step;newSide()},gameReset:shuffleGame,gameFlip:flipCard,flow(value){graduationFlow=value;newSide()},discovery(value){discoveryVariant=value;switchDiscoveryModule()},exercise(i){selectedExerciseVideo=i;newSide()},modules(){return [...side.querySelectorAll('.tabbody>.module')].map((m,i)=>({index:i,key:m.dataset.moduleKey,title:m.querySelector('h3')?.textContent||m.dataset.moduleTitle||'内容模块'}))},captureCleanup(){document.querySelectorAll('.capture-board').forEach(e=>e.remove())}};
 screen.style.position='relative';screen.append($('toast'));setScene('film-home');
@@ -3956,4 +3995,14 @@ html body .screen .side .location14 .scenes43 img,.screen .side .journey23>img{w
 .screen .side .suggest22:has(button:nth-child(5)){display:flex!important;flex-wrap:wrap!important;justify-content:flex-start!important;gap:6px!important}
 html body .screen .side .tabbody .suggest22:has(button:nth-child(5)) button{flex:1 0 29%!important;min-width:0!important;padding-inline:4px!important}
 html body .screen .side .talk23 .group22 .rail14.shows14 button.show14:first-child img{object-position:50% 36%}
-</style><script>document.addEventListener('DOMContentLoaded',()=>{const a=document.createElement('a');a.href='./review.html';a.textContent='V43 · 评审图集 ↗';a.style='color:#a6eddb;text-decoration:none;white-space:nowrap;padding:6px';document.querySelector('.demo32')?.prepend(a)})</script></html>
+</style><style>html body .demo32 .full44{background:#b7deff!important;color:#10283c!important;font-weight:650;white-space:nowrap}
+html.tvFull44,html.tvFull44 body{width:100%!important;height:100%!important;overflow:hidden!important;background:#000!important;margin:0!important;padding:0!important}
+html.tvFull44 body>:not(.screen,dialog,.exit44,.help44,style,script){display:none!important}
+html.tvFull44 body>.screen{position:fixed!important;inset:0!important;width:min(100vw,233.333333vh)!important;height:min(100vh,42.857143vw)!important;margin:auto!important;border:none!important;box-shadow:none!important;border-radius:0!important}
+html.demoFull44 .ghead .demo32,html.demoFull44 .ghead .gtools,html.demoFull44 .review13{display:none!important}
+html.demoFull44 .ghead{padding:6px 5vw!important;justify-content:center}
+html.demoFull44 body>.exit44,html.demoFull44 body>.help44{display:block!important;position:fixed;z-index:9999999;right:0;top:0;background:#142439ed;color:white;border:0;padding:15px 22px;border-radius:0 0 0 14px;font:14px system-ui}
+body>.exit44{opacity:0;transition:opacity .16s;cursor:pointer}
+body>.exit44:hover,body>.exit44:focus-visible{opacity:1}
+html.demoFull44 body>.help44{top:auto;bottom:20px;right:20px}
+</style><script>document.addEventListener('DOMContentLoaded',()=>{const a=document.createElement('a');a.href='./review.html';a.textContent='V44 · 评审图集 ↗';a.style='color:#a6eddb;text-decoration:none;white-space:nowrap;padding:6px';document.querySelector('.demo32')?.prepend(a)})</script></html>
